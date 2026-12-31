@@ -1,6 +1,6 @@
 [project]
 name = "taskgate"
-version = "0.1.0"
+version = "0.2.0"
 description = "TaskGate — Task/Project Management API (mini-Trello/Jira) — FastAPI + PostgreSQL portfolio project"
 readme = "README.md"
 license = "LicenseRef-All-Rights-Reserved"
