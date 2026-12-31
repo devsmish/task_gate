@@ -28,7 +28,8 @@ jobs:
       - name: Set image tag
         id: meta
         run: |
-          IMAGE="ghcr.io/${{ github.repository }}:${{ github.sha }}"
+          # Docker image names must be lowercase, the repository name is not
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}:${{ github.sha }}"
           echo "image=$IMAGE" >> "$GITHUB_OUTPUT"
 
       - name: Build and push
