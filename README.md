@@ -30,12 +30,39 @@ Task/Project Management API (mini-Trello/Jira) — a portfolio project built wit
    docker compose up --build
    ```
 
-3. The API will be available at `http://localhost:8000`, docs at `http://localhost:8000/docs`.
+3. Apply database migrations (in a second terminal):
+
+   ```bash
+   docker compose exec api alembic upgrade head
+   ```
+
+4. The API will be available at `http://localhost:8000`, docs at `http://localhost:8000/docs`.
+
+The database volume in `docker-compose.yml` points to a Windows path
+(`D:/DB/TaskGate_db`). Change it to match your machine.
+
+## API
+
+All paths are prefixed with `/api/v1`.
+
+| Endpoint | Description |
+|---|---|
+| `GET /health` | Health check |
+| `POST /auth/register` | Create an account |
+| `POST /auth/login` | Get an access and refresh token pair |
+| `POST /auth/refresh` | Rotate the refresh token and get a new pair |
+| `POST /auth/logout` | Revoke a refresh token (requires an access token) |
+| `GET /users/me` | Current user profile |
+| `PATCH /users/me` | Partially update the profile |
 
 ## Development without Docker
 
+PostgreSQL and Redis must be running, and `DATABASE_URL` and `REDIS_URL` in
+`.env` must point to them (`localhost` instead of `db` / `redis`).
+
 ```bash
 uv sync
+uv run alembic upgrade head
 uv run uvicorn app.main:app --reload
 ```
 
