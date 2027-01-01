@@ -5,20 +5,24 @@ on:
     branches: [main]
     paths:
       - '.github/labels.yml'
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Only show the planned changes
+        type: boolean
+        default: true
 
 permissions:
+  contents: read
   issues: write
 
 jobs:
   labeler:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-
       - name: Sync labels
-        uses: crazy-max/ghaction-github-labeler@v6
+        uses: crazy-max/ghaction-github-labeler@v7
         with:
-          yaml-file: .github/labels.yml
+          files: .github/labels.yml
           skip-delete: false
-          dry-run: false
+          dry-run: ${{ inputs.dry-run || false }}
